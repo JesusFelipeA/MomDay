@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Feliz Día, mi Monche 🎀</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Chewy&family=Quicksand:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -18,181 +18,169 @@
       }
 
       :root {
-        --rosa: #ff6eb4;
-        --rosa2: #ffb3d9;
-        --lila: #c97bf0;
-        --lila2: #edd5ff;
-        --amarillo: #ffe566;
-        --durazno: #ffad8a;
-        --verde: #7ddbb3;
+        --negro: #1a1a2e;
+        --morado: #6b21a8;
+        --morado2: #9333ea;
+        --rosa: #f472b6;
+        --rosa2: #fbcfe8;
+        --amarillo: #fcd34d;
         --blanco: #ffffff;
-        --texto: #4a2060;
+        --crema: #fff8f0;
+        --gris: #e5e5e5;
+        --texto-claro: #f3e8ff;
       }
 
       html {
         scroll-behavior: smooth;
       }
+
       body {
-        font-family: "Nunito", sans-serif;
-        background: #fff5fb;
+        font-family: "Quicksand", sans-serif;
+        background: var(--negro);
+        color: var(--blanco);
         overflow-x: hidden;
       }
 
-      /* ═══════════ ESTRELLAS FLOTANTES ═══════════ */
-      .stars-bg {
+      /* ══ PUNTITOS FLOTANTES ══ */
+      .dots {
         position: fixed;
         inset: 0;
         pointer-events: none;
         z-index: 0;
         overflow: hidden;
       }
-      .star {
+      .dot {
         position: absolute;
         border-radius: 50%;
-        animation: twinkle 3s ease-in-out infinite;
+        animation: rise linear infinite;
+        opacity: 0;
       }
-      @keyframes twinkle {
-        0%,
-        100% {
-          opacity: 0.15;
-          transform: scale(1);
+      @keyframes rise {
+        0% {
+          transform: translateY(100vh) scale(0);
+          opacity: 0;
         }
-        50% {
-          opacity: 0.55;
-          transform: scale(1.4);
+        10% {
+          opacity: 0.4;
+        }
+        90% {
+          opacity: 0.15;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1);
+          opacity: 0;
         }
       }
 
-      /* ═══════════ HERO ═══════════ */
+      /* ══ HERO ══ */
       .hero {
         position: relative;
         min-height: 100vh;
-        background: linear-gradient(
-          145deg,
-          #ffe0f7 0%,
-          #f0d6ff 50%,
-          #ffe6c0 100%
-        );
+        background:
+          radial-gradient(
+            ellipse at 20% 50%,
+            rgba(107, 33, 168, 0.5) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 30%,
+            rgba(244, 114, 182, 0.3) 0%,
+            transparent 50%
+          ),
+          var(--negro);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         text-align: center;
-        padding: 2rem 1.5rem 5rem;
+        padding: 2rem 1.5rem 6rem;
         overflow: hidden;
       }
 
-      .hero-deco {
+      .hero::before {
+        content: "";
         position: absolute;
-        font-size: 4rem;
-        opacity: 0.18;
-        animation: float 5s ease-in-out infinite;
-        user-select: none;
+        inset: 0;
+        background-image: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px
+        );
+        background-size: 32px 32px;
         pointer-events: none;
       }
-      .d1 {
-        top: 5%;
-        left: 4%;
-        animation-delay: 0s;
-      }
-      .d2 {
-        top: 8%;
-        right: 5%;
-        animation-delay: 0.8s;
-        font-size: 3rem;
-      }
-      .d3 {
-        bottom: 12%;
-        left: 7%;
-        animation-delay: 1.5s;
-        font-size: 3.5rem;
-      }
-      .d4 {
-        bottom: 8%;
-        right: 6%;
-        animation-delay: 0.4s;
-      }
-      .d5 {
-        top: 40%;
-        left: 2%;
-        animation-delay: 2s;
-        font-size: 2.5rem;
-      }
-      .d6 {
-        top: 35%;
-        right: 3%;
-        animation-delay: 1s;
-        font-size: 2.8rem;
+
+      .hero-band {
+        position: absolute;
+        width: 200%;
+        height: 6px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--amarillo) 0px,
+          var(--amarillo) 30px,
+          transparent 30px,
+          transparent 40px,
+          var(--rosa) 40px,
+          var(--rosa) 70px,
+          transparent 70px,
+          transparent 80px
+        );
+        top: 80px;
+        left: -50%;
+        transform: rotate(-3deg);
+        opacity: 0.35;
       }
 
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0) rotate(0deg);
-        }
-        50% {
-          transform: translateY(-18px) rotate(8deg);
-        }
-      }
-
-      .tag {
+      .hero-tag {
         display: inline-block;
-        background: var(--rosa);
-        color: #fff;
-        font-size: 0.85rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        padding: 0.35rem 1.1rem;
+        border: 2px solid var(--amarillo);
+        color: var(--amarillo);
+        font-family: "Chewy", cursive;
+        font-size: 0.95rem;
+        letter-spacing: 0.15em;
+        padding: 0.3rem 1.2rem;
         border-radius: 999px;
-        margin-bottom: 1rem;
-        animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-      }
-
-      @keyframes pop {
-        from {
-          opacity: 0;
-          transform: scale(0.5);
-        }
-        to {
-          opacity: 1;
-          transform: scale(1);
-        }
+        margin-bottom: 1.2rem;
+        animation: fadeIn 0.6s ease both;
       }
 
       .hero-title {
-        font-family: "Pacifico", cursive;
-        font-size: clamp(3.2rem, 11vw, 7rem);
-        color: var(--lila);
-        line-height: 1.05;
-        text-shadow: 4px 5px 0 rgba(180, 80, 220, 0.18);
-        animation: slideUp 0.7s 0.15s ease both;
-        margin-bottom: 0.4rem;
+        font-family: "Chewy", cursive;
+        font-size: clamp(3rem, 12vw, 7.5rem);
+        line-height: 1;
+        color: var(--blanco);
+        text-shadow:
+          0 0 40px rgba(147, 51, 234, 0.6),
+          4px 4px 0 var(--morado);
+        animation: fadeIn 0.6s 0.15s ease both;
+        margin-bottom: 0.2rem;
       }
 
       .hero-name {
-        font-family: "Pacifico", cursive;
-        font-size: clamp(2.5rem, 9vw, 5.5rem);
+        font-family: "Chewy", cursive;
+        font-size: clamp(2.8rem, 10vw, 6rem);
         color: var(--rosa);
-        text-shadow: 3px 4px 0 rgba(255, 80, 150, 0.18);
-        animation: slideUp 0.7s 0.3s ease both;
-        margin-bottom: 1.2rem;
+        text-shadow:
+          0 0 30px rgba(244, 114, 182, 0.5),
+          3px 3px 0 #9d174d;
+        animation: fadeIn 0.6s 0.3s ease both;
+        margin-bottom: 1.4rem;
       }
 
       .hero-sub {
-        font-size: clamp(1rem, 3vw, 1.3rem);
-        font-weight: 700;
-        color: var(--texto);
-        max-width: 480px;
-        line-height: 1.6;
-        animation: slideUp 0.7s 0.45s ease both;
-        margin-bottom: 2rem;
+        max-width: 460px;
+        font-size: clamp(1rem, 2.8vw, 1.2rem);
+        color: var(--texto-claro);
+        line-height: 1.7;
+        font-weight: 600;
+        animation: fadeIn 0.6s 0.45s ease both;
+        margin-bottom: 2.2rem;
       }
 
-      @keyframes slideUp {
+      @keyframes fadeIn {
         from {
           opacity: 0;
-          transform: translateY(30px);
+          transform: translateY(24px);
         }
         to {
           opacity: 1;
@@ -200,24 +188,48 @@
         }
       }
 
-      .heart-row {
-        font-size: clamp(2rem, 7vw, 3rem);
-        animation: slideUp 0.7s 0.6s ease both;
-        letter-spacing: 0.3rem;
+      .snoopy-wrap {
+        position: absolute;
+        bottom: 0;
+        right: 4vw;
+        width: clamp(90px, 16vw, 180px);
+        opacity: 0.25;
+        animation: wobble 4s ease-in-out infinite;
+      }
+      .kuromi-wrap {
+        position: absolute;
+        bottom: 0;
+        left: 4vw;
+        width: clamp(80px, 14vw, 160px);
+        opacity: 0.25;
+        animation: wobble 4s 1s ease-in-out infinite;
+      }
+      @keyframes wobble {
+        0%,
+        100% {
+          transform: rotate(-3deg);
+        }
+        50% {
+          transform: rotate(3deg);
+        }
       }
 
-      /* latido del corazón grande */
-      .heartbeat {
-        display: inline-block;
-        animation: heartbeat 1.2s ease-in-out infinite;
+      .heart-row {
+        font-size: clamp(1.8rem, 5vw, 2.8rem);
+        animation: fadeIn 0.6s 0.6s ease both;
+        letter-spacing: 0.5rem;
       }
-      @keyframes heartbeat {
+      .hb {
+        display: inline-block;
+        animation: hbeat 1.2s ease-in-out infinite;
+      }
+      @keyframes hbeat {
         0%,
         100% {
           transform: scale(1);
         }
         14% {
-          transform: scale(1.3);
+          transform: scale(1.35);
         }
         28% {
           transform: scale(1);
@@ -225,26 +237,22 @@
         42% {
           transform: scale(1.2);
         }
-        70% {
-          transform: scale(1);
-        }
       }
 
-      /* scroll hint */
-      .scroll-hint {
+      .scroll-down {
         position: absolute;
-        bottom: 1.8rem;
+        bottom: 1.5rem;
         left: 50%;
         transform: translateX(-50%);
+        font-family: "Chewy", cursive;
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+        color: var(--rosa);
+        opacity: 0.7;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 5px;
-        font-size: 0.8rem;
-        font-weight: 800;
-        color: var(--lila);
-        letter-spacing: 0.06em;
-        opacity: 0.75;
         animation: bounce 2s infinite;
       }
       @keyframes bounce {
@@ -253,25 +261,27 @@
           transform: translateX(-50%) translateY(0);
         }
         50% {
-          transform: translateX(-50%) translateY(9px);
+          transform: translateX(-50%) translateY(8px);
         }
       }
 
-      /* ═══════════ CINTA ═══════════ */
+      /* ══ RIBBON ══ */
       .ribbon {
         width: 100%;
         overflow: hidden;
-        background: var(--rosa);
-        padding: 0.65rem 0;
+        background: var(--morado2);
+        padding: 0.6rem 0;
         white-space: nowrap;
+        position: relative;
+        z-index: 2;
       }
       .ribbon-inner {
         display: inline-block;
-        animation: slide 20s linear infinite;
-        font-family: "Pacifico", cursive;
-        font-size: 1rem;
-        color: #fff;
-        letter-spacing: 0.08em;
+        animation: slide 22s linear infinite;
+        font-family: "Chewy", cursive;
+        font-size: 1.05rem;
+        color: var(--amarillo);
+        letter-spacing: 0.1em;
       }
       @keyframes slide {
         from {
@@ -282,326 +292,392 @@
         }
       }
 
-      /* ═══════════ RAZONES ═══════════ */
-      .razones {
+      /* ══ SECCIONES ══ */
+      .sec {
         max-width: 960px;
         margin: 0 auto;
         padding: 4.5rem 1.5rem;
-        text-align: center;
-      }
-      .sec-title {
-        font-family: "Pacifico", cursive;
-        font-size: clamp(1.8rem, 5vw, 2.8rem);
-        margin-bottom: 2.5rem;
-        color: var(--lila);
       }
 
-      .cards-grid {
+      .sec-title {
+        font-family: "Chewy", cursive;
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        text-align: center;
+        margin-bottom: 2.5rem;
+      }
+
+      /* ══ CARDS ══ */
+      .cards {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
         gap: 1.25rem;
       }
 
-      .r-card {
-        background: #fff;
-        border-radius: 24px;
-        padding: 1.8rem 1.4rem;
-        box-shadow: 0 6px 28px rgba(200, 100, 220, 0.1);
+      .card {
+        border-radius: 20px;
+        padding: 1.8rem 1.5rem;
+        position: relative;
+        overflow: hidden;
         transition:
           transform 0.3s,
           box-shadow 0.3s;
-        position: relative;
-        overflow: hidden;
+        border: 1.5px solid rgba(255, 255, 255, 0.08);
       }
-      .r-card::before {
+      .card:hover {
+        transform: translateY(-8px) rotate(-1deg);
+      }
+      .card::before {
         content: "";
         position: absolute;
         top: 0;
         left: 0;
         right: 0;
-        height: 5px;
-        border-radius: 24px 24px 0 0;
+        height: 4px;
       }
-      .r-card.c1::before {
-        background: linear-gradient(90deg, var(--rosa), var(--lila));
+      .card.k {
+        background: linear-gradient(145deg, #1e1035, #2d1b4e);
       }
-      .r-card.c2::before {
-        background: linear-gradient(90deg, var(--lila), var(--verde));
+      .card.k::before {
+        background: linear-gradient(90deg, var(--morado), var(--morado2));
       }
-      .r-card.c3::before {
-        background: linear-gradient(90deg, var(--durazno), var(--amarillo));
+      .card.k:hover {
+        box-shadow: 0 16px 40px rgba(107, 33, 168, 0.5);
       }
-      .r-card.c4::before {
-        background: linear-gradient(90deg, var(--verde), var(--rosa2));
+      .card.s {
+        background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+      }
+      .card.s::before {
+        background: linear-gradient(90deg, #fff, var(--gris));
+      }
+      .card.s:hover {
+        box-shadow: 0 16px 40px rgba(255, 255, 255, 0.15);
+      }
+      .card.r {
+        background: linear-gradient(145deg, #3d0a28, #5e1040);
+      }
+      .card.r::before {
+        background: linear-gradient(90deg, var(--rosa), #ff9dcc);
+      }
+      .card.r:hover {
+        box-shadow: 0 16px 40px rgba(244, 114, 182, 0.4);
+      }
+      .card.y {
+        background: linear-gradient(145deg, #3d2e00, #5c4500);
+      }
+      .card.y::before {
+        background: linear-gradient(90deg, var(--amarillo), #f59e0b);
+      }
+      .card.y:hover {
+        box-shadow: 0 16px 40px rgba(252, 211, 77, 0.3);
       }
 
-      .r-card:hover {
-        transform: translateY(-7px);
-        box-shadow: 0 14px 40px rgba(200, 100, 220, 0.18);
-      }
-
-      .r-card .ico {
-        font-size: 2.6rem;
+      .card .ico {
+        font-size: 2.5rem;
         display: block;
         margin-bottom: 0.6rem;
       }
-      .r-card h3 {
-        font-family: "Pacifico", cursive;
-        font-size: 1.15rem;
-        color: var(--texto);
-        margin-bottom: 0.45rem;
+      .card h3 {
+        font-family: "Chewy", cursive;
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
       }
-      .r-card p {
-        font-size: 0.93rem;
-        color: #7a5a90;
+      .card.k h3 {
+        color: var(--morado2);
+      }
+      .card.s h3 {
+        color: var(--blanco);
+      }
+      .card.r h3 {
+        color: var(--rosa);
+      }
+      .card.y h3 {
+        color: var(--amarillo);
+      }
+      .card p {
+        font-size: 0.92rem;
+        color: rgba(255, 255, 255, 0.72);
         line-height: 1.6;
       }
 
-      /* ═══════════ BANNER CENTRAL ═══════════ */
+      /* ══ BANNER ══ */
       .banner {
-        background: linear-gradient(135deg, var(--lila) 0%, var(--rosa) 100%);
-        padding: 4rem 2rem;
+        background:
+          radial-gradient(
+            ellipse at center,
+            rgba(107, 33, 168, 0.4) 0%,
+            transparent 70%
+          ),
+          linear-gradient(135deg, #0f0f1a 0%, #1a0a2e 100%);
+        border-top: 1px solid rgba(147, 51, 234, 0.3);
+        border-bottom: 1px solid rgba(244, 114, 182, 0.3);
+        padding: 4.5rem 2rem;
         text-align: center;
         position: relative;
         overflow: hidden;
       }
-      .banner::before,
-      .banner::after {
-        content: "✿";
-        position: absolute;
-        font-size: 10rem;
-        opacity: 0.07;
-        color: #fff;
-      }
       .banner::before {
-        top: -2rem;
-        left: -2rem;
+        content: "✦ ✦ ✦";
+        position: absolute;
+        top: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 1rem;
+        color: var(--amarillo);
+        opacity: 0.4;
+        letter-spacing: 1.5rem;
       }
       .banner::after {
-        bottom: -2rem;
-        right: -2rem;
+        content: "✦ ✦ ✦";
+        position: absolute;
+        bottom: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 1rem;
+        color: var(--rosa);
+        opacity: 0.4;
+        letter-spacing: 1.5rem;
       }
-
       .banner-inner {
-        max-width: 640px;
+        max-width: 620px;
         margin: 0 auto;
         position: relative;
         z-index: 1;
       }
-
       .banner h2 {
-        font-family: "Pacifico", cursive;
-        font-size: clamp(2rem, 6vw, 3.5rem);
-        color: #fff;
-        text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.12);
-        margin-bottom: 1rem;
+        font-family: "Chewy", cursive;
+        font-size: clamp(2.2rem, 7vw, 4rem);
+        color: var(--blanco);
+        text-shadow: 0 0 30px rgba(244, 114, 182, 0.6);
+        margin-bottom: 1.2rem;
       }
       .banner p {
-        color: rgba(255, 255, 255, 0.9);
-        font-size: clamp(0.95rem, 2.5vw, 1.2rem);
-        line-height: 1.75;
+        color: var(--texto-claro);
+        font-size: clamp(0.95rem, 2.5vw, 1.18rem);
+        line-height: 1.8;
         font-weight: 600;
+        margin-bottom: 1rem;
       }
-      .banner .badge {
+      .banner .pill {
         display: inline-block;
-        background: var(--amarillo);
-        color: var(--texto);
-        font-weight: 900;
-        font-size: 1rem;
-        padding: 0.5rem 1.5rem;
+        background: var(--rosa);
+        color: var(--negro);
+        font-family: "Chewy", cursive;
+        font-size: 1.1rem;
+        padding: 0.55rem 1.8rem;
         border-radius: 999px;
-        margin-top: 1.8rem;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-        animation: heartbeat 1.5s ease-in-out infinite;
+        margin-top: 1.5rem;
+        animation: hbeat 1.5s ease-in-out infinite;
+        box-shadow: 0 0 20px rgba(244, 114, 182, 0.5);
       }
 
-      /* ═══════════ COSAS QUE LA HACEN ESPECIAL ═══════════ */
+      /* ══ LISTA ══ */
       .especial {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 4.5rem 1.5rem;
+        background: #0d0d1a;
       }
       .especial .sec-title {
-        text-align: center;
         color: var(--rosa);
       }
 
-      .list-especial {
+      .lista {
         list-style: none;
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
         gap: 1rem;
-        margin-top: 0.5rem;
       }
-      .list-especial li {
+      .lista li {
         display: flex;
         align-items: flex-start;
         gap: 0.8rem;
-        background: #fff;
-        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 16px;
         padding: 1.1rem 1.3rem;
-        box-shadow: 0 4px 18px rgba(200, 100, 200, 0.08);
-        font-size: 0.97rem;
-        color: var(--texto);
-        font-weight: 700;
+        font-size: 0.96rem;
+        color: var(--texto-claro);
+        font-weight: 600;
         line-height: 1.5;
+        transition:
+          background 0.3s,
+          border-color 0.3s;
       }
-      .list-especial li .e {
+      .lista li:hover {
+        background: rgba(147, 51, 234, 0.15);
+        border-color: rgba(147, 51, 234, 0.4);
+      }
+      .lista li .e {
         font-size: 1.6rem;
         flex-shrink: 0;
       }
 
-      /* ═══════════ MENSAJE FINAL ═══════════ */
+      /* ══ FINAL ══ */
       .final {
-        background: linear-gradient(160deg, #fff0fa 0%, #ede0ff 100%);
-        padding: 5rem 2rem;
+        background:
+          radial-gradient(
+            ellipse at 30% 60%,
+            rgba(244, 114, 182, 0.18) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 70% 30%,
+            rgba(107, 33, 168, 0.25) 0%,
+            transparent 55%
+          ),
+          var(--negro);
+        padding: 5.5rem 2rem;
         text-align: center;
       }
       .final-inner {
-        max-width: 600px;
+        max-width: 580px;
         margin: 0 auto;
       }
-
-      .final .big-heart {
-        font-size: 5rem;
+      .final .star-deco {
+        font-size: 4rem;
         display: block;
         margin-bottom: 0.8rem;
-        animation: heartbeat 1.1s ease-in-out infinite;
+        animation: spin 6s linear infinite;
       }
-
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
       .final h2 {
-        font-family: "Pacifico", cursive;
-        font-size: clamp(2rem, 6vw, 3.2rem);
-        color: var(--rosa);
+        font-family: "Chewy", cursive;
+        font-size: clamp(2.2rem, 7vw, 3.8rem);
+        color: var(--blanco);
         margin-bottom: 1.2rem;
-        text-shadow: 2px 3px 0 rgba(255, 110, 180, 0.15);
+        text-shadow: 0 0 20px rgba(244, 114, 182, 0.5);
       }
-
       .final p {
-        font-size: clamp(1rem, 2.5vw, 1.2rem);
-        color: var(--texto);
+        font-size: clamp(0.97rem, 2.5vw, 1.18rem);
+        color: var(--texto-claro);
         line-height: 1.8;
-        margin-bottom: 0.9rem;
         font-weight: 600;
+        margin-bottom: 0.9rem;
       }
-
       .final .firma {
+        font-family: "Chewy", cursive;
+        font-size: 1.6rem;
+        color: var(--amarillo);
         margin-top: 2rem;
-        font-family: "Pacifico", cursive;
-        font-size: 1.5rem;
-        color: var(--lila);
+        text-shadow: 0 0 12px rgba(252, 211, 77, 0.4);
       }
 
-      /* ═══════════ FOOTER ═══════════ */
+      /* ══ FOOTER ══ */
       footer {
-        background: var(--texto);
-        color: rgba(255, 255, 255, 0.65);
+        background: #0a0a14;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
         text-align: center;
         padding: 1.5rem;
-        font-size: 0.85rem;
+        font-size: 0.83rem;
+        color: rgba(255, 255, 255, 0.35);
       }
       footer span {
-        color: var(--rosa2);
+        color: var(--rosa);
         font-weight: 700;
       }
     </style>
   </head>
   <body>
-    <!-- estrellas de fondo -->
-    <div class="stars-bg" aria-hidden="true">
-      <div
-        class="star"
-        style="
-          width: 8px;
-          height: 8px;
-          background: var(--rosa);
-          top: 12%;
-          left: 20%;
-          animation-delay: 0s;
-        "
-      ></div>
-      <div
-        class="star"
-        style="
-          width: 6px;
-          height: 6px;
-          background: var(--lila);
-          top: 30%;
-          left: 75%;
-          animation-delay: 0.7s;
-        "
-      ></div>
-      <div
-        class="star"
-        style="
-          width: 10px;
-          height: 10px;
-          background: var(--amarillo);
-          top: 60%;
-          left: 10%;
-          animation-delay: 1.2s;
-        "
-      ></div>
-      <div
-        class="star"
-        style="
-          width: 7px;
-          height: 7px;
-          background: var(--rosa);
-          top: 75%;
-          left: 85%;
-          animation-delay: 0.3s;
-        "
-      ></div>
-      <div
-        class="star"
-        style="
-          width: 9px;
-          height: 9px;
-          background: var(--verde);
-          top: 45%;
-          left: 50%;
-          animation-delay: 1.8s;
-        "
-      ></div>
-      <div
-        class="star"
-        style="
-          width: 5px;
-          height: 5px;
-          background: var(--durazno);
-          top: 88%;
-          left: 40%;
-          animation-delay: 0.9s;
-        "
-      ></div>
-    </div>
+    <div class="dots" aria-hidden="true" id="dots"></div>
 
-    <!-- ══ HERO ══ -->
+    <!-- ════ HERO ════ -->
     <div class="hero">
-      <span class="hero-deco d1">🌸</span>
-      <span class="hero-deco d2">⭐</span>
-      <span class="hero-deco d3">🎀</span>
-      <span class="hero-deco d4">🌷</span>
-      <span class="hero-deco d5">✨</span>
-      <span class="hero-deco d6">🍭</span>
+      <div class="hero-band"></div>
 
-      <span class="tag">30 de Abril 🎈</span>
-      <h1 class="hero-title">Feliz Día,</h1>
-      <h2 class="hero-name">mi Monche 🎀</h2>
-      <p class="hero-sub">
-        Hoy y siempre eres la niña más especial de mi mundo. Este día es tuyo,
-        igual que mi corazón.
-      </p>
-      <div class="heart-row">🌸 <span class="heartbeat">💖</span> 🌸</div>
+      <!-- Snoopy derecha -->
+      <div class="snoopy-wrap" aria-hidden="true">
+        <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="60" cy="115" rx="32" ry="38" fill="#fff" />
+          <ellipse cx="60" cy="60" rx="34" ry="30" fill="#fff" />
+          <ellipse
+            cx="30"
+            cy="55"
+            rx="12"
+            ry="22"
+            fill="#1a1a1a"
+            transform="rotate(-10 30 55)"
+          />
+          <ellipse cx="76" cy="68" rx="10" ry="7" fill="#1a1a1a" />
+          <circle cx="52" cy="52" r="5" fill="#1a1a1a" />
+          <circle cx="53" cy="50" r="1.5" fill="#fff" />
+          <ellipse cx="62" cy="46" rx="16" ry="10" fill="#1a1a1a" />
+          <rect x="46" y="86" width="28" height="12" rx="4" fill="#fff" />
+          <rect x="40" y="88" width="40" height="7" rx="3.5" fill="#FCD34D" />
+          <ellipse cx="42" cy="148" rx="13" ry="8" fill="#fff" />
+          <ellipse cx="78" cy="148" rx="13" ry="8" fill="#fff" />
+        </svg>
+      </div>
 
-      <div class="scroll-hint" aria-hidden="true">
-        <span>para ti</span>
-        <svg width="20" height="12" viewBox="0 0 20 12">
+      <!-- Kuromi izquierda -->
+      <div class="kuromi-wrap" aria-hidden="true">
+        <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="60" cy="120" rx="30" ry="34" fill="#fff" />
+          <ellipse cx="60" cy="62" rx="32" ry="30" fill="#fff" />
           <path
-            d="M2 2l8 8 8-8"
-            stroke="#C97BF0"
-            stroke-width="2.5"
+            d="M28 52 Q34 18 60 14 Q86 18 92 52 Q78 36 60 38 Q42 36 28 52Z"
+            fill="#1a1a1a"
+          />
+          <path d="M44 30 Q38 10 46 6 Q50 16 48 28Z" fill="#1a1a1a" />
+          <path d="M76 30 Q82 10 74 6 Q70 16 72 28Z" fill="#1a1a1a" />
+          <path
+            d="M54 16 Q60 22 66 16 Q62 26 60 24 Q58 26 54 16Z"
+            fill="#9333EA"
+          />
+          <ellipse cx="48" cy="62" rx="7" ry="8" fill="#1a1a1a" />
+          <ellipse cx="72" cy="62" rx="7" ry="8" fill="#1a1a1a" />
+          <circle cx="50" cy="59" r="2" fill="#fff" />
+          <circle cx="74" cy="59" r="2" fill="#fff" />
+          <ellipse cx="60" cy="72" rx="4" ry="3" fill="#F472B6" />
+          <path
+            d="M54 76 Q60 82 66 76"
+            stroke="#1a1a1a"
+            stroke-width="2"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <ellipse
+            cx="32"
+            cy="68"
+            rx="10"
+            ry="14"
+            fill="#fff"
+            stroke="#e5e5e5"
+            stroke-width="1"
+          />
+          <ellipse
+            cx="88"
+            cy="68"
+            rx="10"
+            ry="14"
+            fill="#fff"
+            stroke="#e5e5e5"
+            stroke-width="1"
+          />
+          <ellipse cx="44" cy="150" rx="12" ry="7" fill="#fff" />
+          <ellipse cx="76" cy="150" rx="12" ry="7" fill="#fff" />
+        </svg>
+      </div>
+
+      <span class="hero-tag">🎀 30 de Abril 🐾</span>
+      <h1 class="hero-title">Feliz Día,</h1>
+      <h2 class="hero-name">mi Monche 🖤</h2>
+      <p class="hero-sub">
+        Para la niña más especial, la que tiene el corazón más bonito y que hace
+        que todo valga la pena.
+      </p>
+      <div class="heart-row">🖤 <span class="hb">💜</span> 🌸</div>
+
+      <div class="scroll-down" aria-hidden="true">
+        <span>para ti</span>
+        <svg width="18" height="10" viewBox="0 0 18 10">
+          <path
+            d="M1 1l8 8 8-8"
+            stroke="#F472B6"
+            stroke-width="2.2"
             fill="none"
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -610,119 +686,143 @@
       </div>
     </div>
 
-    <!-- ══ CINTA ══ -->
+    <!-- ════ RIBBON ════ -->
     <div class="ribbon" aria-hidden="true">
       <span class="ribbon-inner">
-        ✿ Feliz Día, mi Monche &nbsp;&nbsp; ✿ Mi niña favorita &nbsp;&nbsp; ✿ Te
-        quiero muchísimo &nbsp;&nbsp; ✿ Hoy es tu día &nbsp;&nbsp; ✿ Feliz Día,
-        mi Monche &nbsp;&nbsp; ✿ Mi niña favorita &nbsp;&nbsp; ✿ Te quiero
-        muchísimo &nbsp;&nbsp;
+        🐾 Feliz Día, mi Monche &nbsp;&nbsp; 🎀 Mi niña favorita &nbsp;&nbsp; 🖤
+        Te quiero muchísimo &nbsp;&nbsp; ⭐ Hoy es tu día &nbsp;&nbsp; 🐾 Feliz
+        Día, mi Monche &nbsp;&nbsp; 🎀 Mi niña favorita &nbsp;&nbsp; 🖤 Te
+        quiero muchísimo &nbsp;&nbsp;
       </span>
     </div>
 
-    <!-- ══ RAZONES ══ -->
-    <div class="razones">
-      <h2 class="sec-title">¿Por qué eres tan especial, Monse?</h2>
-      <div class="cards-grid">
-        <div class="r-card c1">
+    <!-- ════ RAZONES ════ -->
+    <div class="sec">
+      <h2 class="sec-title" style="color: var(--morado2)">
+        ¿Por qué eres tan especial, Monche?
+      </h2>
+      <div class="cards">
+        <div class="card k">
           <span class="ico">🌸</span>
           <h3>Tu sonrisa</h3>
           <p>
-            Ilumina cualquier cuarto. No hay día nublado que sobreviva a tu
-            risa.
+            Ilumina todo a su alrededor. No hay oscuridad que le gane a tu
+            sonrisa.
           </p>
         </div>
-        <div class="r-card c2">
-          <span class="ico">💫</span>
-          <h3>Tu energía</h3>
+        <div class="card s">
+          <span class="ico">🐾</span>
+          <h3>Tu ternura</h3>
           <p>
-            Tienes ese brillo único que contagia a todos a tu alrededor sin
-            esfuerzo.
+            Como Snoopy, tienes una nobleza que no necesita explicación. Solo se
+            siente.
           </p>
         </div>
-        <div class="r-card c3">
-          <span class="ico">🤍</span>
-          <h3>Tu corazón</h3>
-          <p>Amas con todo y eso te hace la persona más bonita que conozco.</p>
+        <div class="card r">
+          <span class="ico">🎀</span>
+          <h3>Tu carácter</h3>
+          <p>
+            Tienes actitud como Kuromi, pero guardas el corazón más suave del
+            mundo.
+          </p>
         </div>
-        <div class="r-card c4">
+        <div class="card y">
           <span class="ico">✨</span>
           <h3>Lo que eres</h3>
           <p>
-            No necesitas ser perfecta para ser perfecta para mí. Así, como eres.
+            No necesitas ser perfecta para ser todo lo que necesito. Así, como
+            eres.
           </p>
         </div>
       </div>
     </div>
 
-    <!-- ══ BANNER ══ -->
+    <!-- ════ BANNER ════ -->
     <div class="banner">
       <div class="banner-inner">
-        <h2>Eres mi niña 💖</h2>
+        <h2>Eres mi niña 💜</h2>
         <p>
-          No importa cuántos años tengas ni lo que diga el calendario. Para mí
-          siempre serás mi Monche, la que me hace reír, la que me llena el
-          corazón y la que quiero cuidar todos los días.
+          No importa lo que diga el calendario. Para mí siempre serás mi Monche,
+          la que me hace reír, la que me llena el corazón y la que quiero cuidar
+          cada día.
         </p>
-        <span class="badge">🎀 Feliz Día del Niño, mi amor 🎀</span>
+        <p>
+          Tienes la dulzura de Snoopy y el carácter único de Kuromi. Esa
+          combinación eres tú, y es perfecta.
+        </p>
+        <span class="pill">🎀 Feliz Día del Niño, mi niña 🖤</span>
       </div>
     </div>
 
-    <!-- ══ COSAS ESPECIALES ══ -->
-    <div class="especial">
+    <!-- ════ LISTA ════ -->
+    <div class="especial sec">
       <h2 class="sec-title">Cositas que te hacen única</h2>
-      <ul class="list-especial">
+      <ul class="lista">
         <li>
-          <span class="e">🌺</span> Tu manera de ser, siempre auténtica y sin
-          filtros.
+          <span class="e">🌸</span> Tu forma de ser, auténtica y sin filtros.
         </li>
         <li>
-          <span class="e">🍭</span> Cuando te emocionas con las cosas pequeñas
-          de la vida.
+          <span class="e">🐾</span> Cuando te emocionas con las cosas pequeñas.
         </li>
         <li>
-          <span class="e">🌙</span> Tu forma de querer, profunda y sincera.
+          <span class="e">🖤</span> Tu manera de querer, profunda y de verdad.
         </li>
         <li>
-          <span class="e">🎶</span> Esa energía tuya que no tiene explicación
+          <span class="e">🎀</span> Esa actitud tuya que no tiene explicación
           pero que lo es todo.
         </li>
         <li>
-          <span class="e">🌟</span> Lo mucho que vales, aunque a veces no te lo
+          <span class="e">💜</span> Lo mucho que vales, aunque a veces no te lo
           creas.
         </li>
-        <li>
-          <span class="e">💌</span> Que existas y que seas parte de mi vida.
-        </li>
+        <li><span class="e">⭐</span> Que existas y seas parte de mi vida.</li>
       </ul>
     </div>
 
-    <!-- ══ MENSAJE FINAL ══ -->
+    <!-- ════ FINAL ════ -->
     <div class="final">
       <div class="final-inner">
-        <span class="big-heart">💖</span>
-        <h2>Para mi Monche</h2>
+        <span class="star-deco">✦</span>
+        <h2>Para mi Monche 🌸</h2>
         <p>
           Hoy es el Día del Niño y no podía dejarlo pasar sin recordarte lo
           mucho que te quiero.
         </p>
         <p>
-          Eres mi niña favorita. La que me alegra los días malos, la que hace
-          que los buenos sean aún mejores.
+          Eres mi niña favorita. La que me alegra los días malos y hace que los
+          buenos sean aún mejores.
         </p>
         <p>
-          Que siempre tengas flores, risas y todo lo bonito que mereces. Porque
+          Que siempre tengas flores, risas y todo lo bonito que mereces, porque
           te mereces el mundo entero.
         </p>
-        <div class="firma">Con todo mi amor 💜</div>
+        <div class="firma">Con todo mi cariño 🖤💜</div>
       </div>
     </div>
 
     <footer>
       <p>
         30 de Abril &mdash; <span>Para mi Monche</span> &mdash; con mucho cariño
-        💖
+        🎀
       </p>
     </footer>
+
+    <script>
+      const colors = [
+        "#6B21A8",
+        "#9333EA",
+        "#F472B6",
+        "#FCD34D",
+        "rgba(255,255,255,.6)",
+      ];
+      const container = document.getElementById("dots");
+      for (let i = 0; i < 28; i++) {
+        const d = document.createElement("div");
+        d.className = "dot";
+        const size = Math.random() * 10 + 4;
+        d.style.cssText = `width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random() * colors.length)]};left:${Math.random() * 100}%;animation-duration:${Math.random() * 12 + 8}s;animation-delay:${Math.random() * 10}s;`;
+        container.appendChild(d);
+      }
+    </script>
   </body>
 </html>
